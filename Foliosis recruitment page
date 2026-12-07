@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foliosis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Pixelify+Sans:wght@600&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03060b;--ink:#eef3fa;--accent:#8db8f0;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{border-bottom:1px solid #eef3fa1f}
+.bar header{display:flex;align-items:center;max-width:1040px;margin:0 auto;padding:1.3rem clamp(1.25rem,4vw,2.5rem)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:"Archivo Black","Arial Black",system-ui,sans-serif;font-size:1.05rem;letter-spacing:.06em}
+.brand svg{height:26px;width:auto}
+.scene{position:relative;flex:1;min-height:560px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.hero-copy{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:clamp(3rem,12vh,7rem) clamp(1.25rem,4vw,2.5rem) 0}
+h1{font-family:"Pixelify Sans",ui-monospace,Menlo,monospace;font-weight:600;font-size:clamp(2rem,9vw,7rem);line-height:1;margin:0 0 1.8rem;letter-spacing:.02em;white-space:nowrap}
+.hero-copy p{max-width:20em;margin:0;font-size:1.1rem;line-height:1.55;text-shadow:0 0 14px #03060b,0 0 4px #03060b}
+.acts{margin-top:2.2rem}
+.btn{display:inline-block;padding:.9rem 1.5rem;border:0;text-decoration:none;background:var(--ink);color:#05080d;font-family:"Archivo Black","Arial Black",system-ui,sans-serif;font-size:.95rem;transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);color:#05080d}
+</style>
+</head>
+<body>
+<div class="hero" id="top">
+  <div class="bar"><header>
+    <a class="brand" href="#top" aria-label="Foliosis home">
+      <svg viewBox="0 0 425 881" aria-hidden="true"><g fill="currentColor"><path d="M0 258.11L130.654 93.1096V715.035L0 880.035V258.11Z"/><path d="M130.654 447.526H341.652L262.026 549.647H130.654V447.526Z"/><path d="M204.24 0C204.24 0 263.157 24.3032 301.947 35.9505C375.963 58.1749 425 58.5689 425 58.5689L343.905 160.689C343.905 160.689 318.442 160.72 232.161 135.343C156.031 112.952 130.654 93.1095 130.654 93.1095L204.24 0Z"/></g></svg>
+      FOLIOSIS
+    </a>
+  </header></div>
+  <div class="scene">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 aria-label="Foliosis"><span id="ttl" aria-hidden="true">FOLIOSIS</span></h1>
+      <p>A craft-first space for makers and designers to practice, collaborate and grow.</p>
+      <p style="margin-top:1rem">Opening 25 December 2026. We are taking on early staff to help launch it.</p>
+      <div class="acts"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd3v_OZ4lmAcHPVw6GBUHM-EmtQFGZC1C8Gdy_3dZp_I9NNAw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Apply as early staff</a></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var c=document.getElementById('sky'),q=c.getContext('2d'),B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],W,H;
+function h(a,b){var n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n)}
+function vn(a,b){var i=Math.floor(a),j=Math.floor(b),f=a-i,g=b-j,s=f*f*(3-2*f),t=g*g*(3-2*g);return h(i,j)*(1-s)*(1-t)+h(i+1,j)*s*(1-t)+h(i,j+1)*(1-s)*t+h(i+1,j+1)*s*t}
+function size(){var P=Math.max(6,Math.round(innerWidth/130)),p=c.parentNode;W=Math.ceil(p.clientWidth/P);H=Math.ceil(p.clientHeight/P);c.width=W;c.height=H}
+function draw(t){
+ var img=q.createImageData(W,H),d=img.data,hz=H*.86,R=Math.max(W,H*.75)*.95,cx=W*1.45,cy=H*.95;
+ for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+  var r,g,b,th=(B[(y&3)*4+(x&3)]+.5)/16;
+  if(y>=hz){
+   var k=(y-hz)/(H-hz),lx=1-Math.min(1,Math.abs(x/W-.55)*2),l=Math.max(0,.8*(1-k*1.5))*(.3+.7*lx)+(vn(x*.4,y*.9)-.5)*.3+(th-.5)*.25;
+   l+=(h(Math.round(x+Math.sin(t*1.8+x*.18-y*.12)*1.6*(1-k)),(y/3|0)+11)>.72?.3*(1-k*.6):0);l=Math.round(Math.max(0,l)*6)/6;r=8+l*70;g=20+l*150;b=6+l*40;var dm=(k-.5)*2.6+(th-.5)*.8+(vn(x*.3,y*.3)-.5)*.5;if(dm>.5){var v2=.9+Math.round(vn(x*.2,y*.4)*2)/2*.2;r=34*v2;g=33*v2;b=16*v2}
+  }else{
+   r=3;g=6;b=12+(y/hz)*8;
+   var dx=(x-cx)/R,dy=(y-cy)/R,rr=dx*dx+dy*dy,depth=(1-Math.sqrt(rr))*R,wv=1+.3*Math.sin(t*.9-Math.atan2(dy,dx)*6);
+   if(rr<1){
+    var lon=Math.atan2(dx,Math.sqrt(1-rr)),lat=Math.asin(dy),u=lon*14+t*.45,w=lat*14,
+    e=Math.exp(-depth/(R*.05*wv)),n=vn(u,w)*.6+vn(u*2.5,w*2.5)*.4,
+    v=e*.95+(1-e)*(.12+n*.45)+(th-.5)*.22;
+    v=Math.max(0,Math.min(1,Math.round(v*5)/5));r=18+v*215;g=45+v*205;b=105+v*150;
+   }else{
+    var o=-depth,gl=o<R*.4?Math.exp(-o/(R*.05*wv))*.75+(th-.5)*.2:0;gl=Math.max(0,Math.round(gl*5)/5);
+    r+=gl*30;g+=gl*85;b+=gl*200;
+    if(h(x,y)>.987&&gl<.3){var tw=.5+.5*Math.sin(t*(1.2+h(y,x+1)*2.5)+h(x,y)*60),s=(60+h(y,x)*195)*(.25+.75*tw);r=s*.85;g=s*.92;b=s}
+   }
+   if(y>hz-5){var ht=hz-y,sx=Math.round(x+Math.sin(t*1.8+x*.18-y*.12)*ht*.5);if(ht<=h(sx,5)*4&&h(sx,9)>.62){r=12;g=40+h(sx,3)*50;b=9}}
+  }
+  var i=(y*W+x)*4;d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=255;
+ }
+ q.putImageData(img,0,0);
+}
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true,last=0,t0=performance.now(),tm;
+function loop(now){if(seen&&!document.hidden&&now-last>90){last=now;draw((now-t0)/1000)}requestAnimationFrame(loop)}
+size();draw(0);
+if(!still){requestAnimationFrame(loop);if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c)}
+addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){size();draw((performance.now()-t0)/1000)},150)});
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById('ttl');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var A='FOLIOSIS',B='THE INKLINGS',G='#%/<>=+*_|',cur=A;
+function go(to,done){var n=6+Math.floor(Math.random()*9),i=0,from=cur;
+ (function step(){
+  if(i>=n){el.textContent=to;el.style.opacity=1;cur=to;if(done)done();return}
+  var out='';
+  for(var j=0;j<to.length;j++){var r=Math.random();out+=r<i/n?to.charAt(j):(r<.75?G.charAt(Math.floor(Math.random()*G.length)):(from.charAt(j)||' '))}
+  el.textContent=out;el.style.opacity=i%2?'.55':'1';i++;setTimeout(step,45+Math.random()*50)})()}
+function loop(){setTimeout(function(){go(B,function(){setTimeout(function(){go(A,loop)},1200+Math.random()*2300)})},4500+Math.random()*7500)}
+loop();
+})();
+</script>
+</body>
+</html>
