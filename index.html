@@ -87,139 +87,64 @@ h1{font-family:"Pixelify Sans",ui-monospace,Menlo,monospace;font-weight:600;font
   </header></div>
   <div class="stage">
     <div class="art"><div class="flowers" id="flw" aria-hidden="true">
-<div id="ascii-flowers" style="width:100%;aspect-ratio:4/3;position:relative;pointer-events:none">
-<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas>
-</div>
-<script>
-(function(){
-const COLS=144,ROWS=54,FPS=15,N=308,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const RAMP=" .'`^,:;-~+=*xoOX#%@";
-const B64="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\";\nasync function dec(b64){const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(bytes);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer());}\nconst root=document.getElementById('ascii-flowers'),cv=root.querySelector('canvas'),ctx=cv.getContext('2d');
-let raw=null,frames=0,stop=false,t0=0,last=0,dpr=1;
-function resize(){const w=root.clientWidth||400,h=root.clientHeight||300;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
-resize();
-const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
-if(ro)ro.observe(root);addEventListener('resize',resize);
-function draw(fi){
- if(!raw)return;
- const cw=cv.width,ch=cv.height;
- ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
- const cell=Math.min(cw/COLS,ch/ROWS),gw=cell*COLS,gh=cell*ROWS;
- const ox=(cw-gw)*.5,oy=(ch-gh)*.5;
- ctx.setTransform(dpr,0,0,dpr,0,0);
- const lw=cw/dpr,lh=ch/dpr,lcell=Math.min(lw/COLS,lh/ROWS);
- const lox=(lw-lcell*COLS)*.5,loy=(lh-lcell*ROWS)*.5;
- ctx.font=`${Math.max(6,lcell*1.12).toFixed(1)}px ui-monospace,Menlo,Consolas,monospace`;
- ctx.textAlign='center';ctx.textBaseline='middle';
- const base=fi*N*4,rL=RAMP.length-1;
- for(let i=0;i<N;i++){
-  const p=base+i*4,col=raw[p],row=raw[p+1],v=raw[p+2];
-  if(v<=1)continue;
-  const chIdx=Math.min(rL,Math.max(1,Math.round(v/255*rL)));
-  const x=lox+(col+.5)*lcell,y=loy+(row+.5)*lcell;
-  if(raw[p+3]){ctx.fillStyle='#a8d08d';ctx.fillText(RAMP[chIdx],x,y);}
-  else{
-   const lum=Math.min(1,v/220);
-   ctx.fillStyle=`rgb(${Math.round(145+110*lum)},${Math.round(90+155*lum)},${Math.round(160+95*lum)})`;
-   ctx.fillText(RAMP[chIdx],x,y);
-  }
- }
-}
-function tick(now){
- if(stop)return;
- if(!t0)t0=now;
- if(!RM){
-  if(now-last>=1000/FPS){last=now;draw(Math.floor((now-t0)*(FPS/1000))%frames);}
-  requestAnimationFrame(tick);
- }
-}
-const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(es=>{
- es.forEach(e=>{if(e.isIntersecting&&raw&&!RM&&!stop)requestAnimationFrame(tick);});
-},{threshold:.05}):null;
-if(io)io.observe(root);
-dec(B64).then(buf=>{
- raw=buf;frames=Math.floor(buf.length/(N*4));
- draw(0);
- if(!RM)requestAnimationFrame(tick);
-});
-window.__asciiFlowers={stop:()=>{stop=true;},start:()=>{if(!stop)return;stop=false;t0=0;if(!RM)requestAnimationFrame(tick);}};
-})();
-</script>
-</div></div>
-    <p class="s s-title"><h1>FOLIOSIS</h1></p>
-    <p class="s s-p1" data-i18n="p1">A craft-first creative community and design initiative opening 25 December 2026.</p>
-    <p class="s s-p2" data-i18n="p2">We&rsquo;re gathering our first staff now&mdash;people who care deeply about what they make.</p>
-    <div class="s s-btn"><a class="btn" href="https://foliosis.com/apply" target="_blank" rel="noopener noreferrer" data-i18n="apply">Apply to join</a></div>
+<!--FLOWERS-BLOCK-->
+    </div>
+    <h1 class="s s-title" aria-label="Foliosis"><span id="ttl" aria-hidden="true">FOLIOSIS</span></h1>
+    <p class="s s-p1" data-i18n="p1">A craft-first space for makers and designers to practice, collaborate and grow.</p>
+    <p class="s s-p2" data-i18n="p2">Opening 25 December 2026. We are taking on early staff to help launch it.</p>
+    <div class="s s-btn"><a class="btn" data-i18n="apply" href="https://docs.google.com/forms/d/e/1FAIpQLSd3v_OZ4lmAcHPVw6GBUHM-EmtQFGZC1C8Gdy_3dZp_I9NNAw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Apply as early staff</a></div>
+    </div>
   </div>
 </div>
 <script>
 (function(){
-const I18N={
-en:{home:"Foliosis home",language:"Language",p1:"A craft-first creative community and design initiative opening 25 December 2026.",p2:"We\u2019re gathering our first staff now\u2014people who care deeply about what they make.",apply:"Apply to join",d:"d",h:"h",m:"m",s:"s"},
-it:{home:"Home di Foliosis",language:"Lingua",p1:"Una comunit\u00e0 creativa e iniziativa di design incentrata sulla cura del fare, al via il 25 dicembre 2026.",p2:"Stiamo riunendo ora il primo team: persone che tengono davvero a ci\u00f2 che creano.",apply:"Candidati",d:"g",h:"o",m:"m",s:"s"},
-zh:{home:"Foliosis \u9996\u9875",language:"\u8bed\u8a00",p1:"\u4e00\u4e2a\u5de5\u827a\u4e3b\u4e49\u3001\u6ce8\u91cd\u521b\u4f5c\u8d28\u611f\u7684\u521b\u610f\u793e\u533a\u4e0e\u8bbe\u8ba1\u8ba1\u5212\uff0c\u5c06\u4e8e 2026 \u5e74 12 \u6708 25 \u65e5\u5f00\u542f\u3002",p2:"\u6211\u4eec\u6b63\u5728\u53ec\u96c6\u9996\u6279\u56e2\u961f\u6210\u5458\u2014\u2014\u90a3\u4e9b\u771f\u5fc3\u73cd\u89c6\u81ea\u5df1\u6240\u521b\u4f5c\u4e4b\u7269\u7684\u4eba\u3002",apply:"\u7533\u8bf7\u52a0\u5165",d:"\u5929",h:"\u65f6",m:"\u5206",s:"\u79d2"},
-ja:{home:"Foliosis \u30db\u30fc\u30e0",language:"\u8a00\u8a9e",p1:"\u3064\u304f\u308a\u8fbc\u307f\u3092\u5927\u5207\u306b\u3059\u308b\u30af\u30ea\u30a8\u30a4\u30c6\u30a3\u30d6\u30fb\u30b3\u30df\u30e5\u30cb\u30c6\u30a3\u3068\u30c7\u30b6\u30a4\u30f3\u30a4\u30cb\u30b7\u30a2\u30c6\u30a3\u30d6\u30022026\u5e7412\u670825\u65e5\u30aa\u30fc\u30d7\u30f3\u3002",p2:"\u4eca\u3001\u81ea\u5206\u304c\u3064\u304f\u308b\u3082\u306e\u306b\u6df1\u3044\u601d\u3044\u3092\u6c17\u3092\u79d8\u3081\u308b\u521d\u671f\u30b9\u30bf\u30c3\u30d5\u3092\u52df\u96c6\u3057\u3066\u3044\u307e\u3059\u3002",apply:"\u5fdc\u52df\u3059\u308b",d:"\u65e5",h:"\u6642",m:"\u5206",s:"\u79d2"},
-eo:{home:"Hejmo de Foliosis",language:"Lingvo",p1:"Meti\u015desta krea komunumo kaj dezajniniciato malfermi\u011danta la 25-an de decembro 2026.",p2:"Ni nun kolektas nian unuan kunlaborantaron\u2014homojn, kiuj profunde zorgas pri tio, kion ili kreas.",apply:"Ali\u011di",d:"t",h:"h",m:"m",s:"s"},
-ay:{home:"Ena\u2019an ka Foliosis",language:"Awa\u2019",p1:"Ura makar-t\u2019a\u2019a imi\u2019i ka t\u2019o\u2019ina-renwa, ka k\u2019ona 25 Decembo 2026.",p2:"Man-i\u2019a-ri ka i\u2019an-mi\u2019i\u2014awa-ta makar ka t\u2019o\u2019o-renwa.",apply:"K\u2019an-ti\u2019i",d:"d",h:"h",m:"m",s:"s"}
+var I18N={
+ en:{code:'EN',html:'en',home:'Foliosis home',language:'Language',p1:'A craft-first space for makers and designers to practice, collaborate and grow.',p2:'Opening 25 December 2026. We are taking on early staff to help launch it.',apply:'Apply as early staff'},
+ it:{code:'IT',html:'it',home:'Foliosis, pagina iniziale',language:'Lingua',p1:'Uno spazio che mette il mestiere al primo posto, dove creativi e designer si esercitano, collaborano e crescono.',p2:'Apertura il 25 dicembre 2026. Stiamo cercando i primi membri dello staff per aiutarci a lanciarlo.',apply:'Candidati per lo staff iniziale'},
+ zh:{code:'中文',html:'zh-Hans',home:'Foliosis 首页',language:'语言',p1:'一个以手艺为先的空间，让创作者和设计师在这里练习、协作、成长。',p2:'2026年12月25日开放。我们正在招募首批工作人员，协助筹备开张。',apply:'申请成为早期工作人员'},
+ ja:{code:'日本語',html:'ja',home:'Foliosis ホーム',language:'言語',p1:'手仕事を第一に考える場所。つくり手とデザイナーが、ここで練習し、協力し、成長します。',p2:'2026年12月25日オープン。立ち上げを手伝ってくれる初期スタッフを募集しています。',apply:'初期スタッフに応募する'},
+ eo:{code:'EO',html:'eo',home:'Foliosis, ĉefpaĝo',language:'Lingvo',p1:'Spaco, kie la metio venas unue: kreantoj kaj dizajnistoj ekzercas sin, kunlaboras kaj kreskas.',p2:'Malfermo la 25-an de decembro 2026. Ni serĉas fruajn teamanojn por helpi lanĉi ĝin.',apply:'Kandidatiĝu kiel frua teamano'},
+ ay:{code:'AY',html:'art-x-ayuman',home:'Foliosis home',language:'Language',p1:'Un crafto-prìmo espies pir maceros ei diesiñeros ad praches, cuellaboriedo ei gruebo.',p2:'25 Diesemero aprit 2026. Sunt sor eramente estaffo ad launcho zo prendimu aidar.',apply:'Appamente quom eramente estaffo'}
 };
-const HTML_LANG={en:"en",it:"it",zh:"zh-Hans",ja:"ja",eo:"eo",ay:"art-x-ayuman"};
-const lbtn=document.getElementById('lbtn'),lmenu=document.getElementById('lmenu'),lcur=document.getElementById('lcur');
-const items=[...lmenu.querySelectorAll('button')];
-let curLang='en',timer=null;
-function setLang(l){
- const d=I18N[l]||I18N.en;curLang=l;
- document.documentElement.lang=HTML_LANG[l]||'en';
- lcur.textContent=l.toUpperCase();
- document.querySelectorAll('[data-i18n]').forEach(el=>{
-  const k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];
- });
- document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
-  const k=el.getAttribute('data-i18n-aria');if(d[k])el.setAttribute('aria-label',d[k]);
- });
- items.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
- try{localStorage.setItem('foliosis_lang',l);}catch(e){}
- renderCd();
+var curL='en',btn=document.getElementById('lbtn'),menu=document.getElementById('lmenu'),cur=document.getElementById('lcur');
+function setLang(l,save){
+ var T=I18N[l]||I18N.en;if(!I18N[l])l='en';
+ document.documentElement.lang=T.html;
+ Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(e){e.textContent=T[e.getAttribute('data-i18n')]});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(e){e.setAttribute('aria-label',T[e.getAttribute('data-i18n-aria')])});
+ Array.prototype.forEach.call(menu.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')});
+ cur.textContent=T.code;curL=l;tick();
+ if(save){try{localStorage.setItem('foliosis-lang',l)}catch(e){}}
 }
-function openMenu(){lmenu.hidden=false;lbtn.setAttribute('aria-expanded','true');const a=items.find(b=>b.dataset.l===curLang)||items[0];a.focus();}
-function closeMenu(ret){lmenu.hidden=true;lbtn.setAttribute('aria-expanded','false');if(ret)lbtn.focus();}
-lbtn.addEventListener('click',()=>lmenu.hidden?openMenu():closeMenu(false));
-lbtn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openMenu();}});
-lmenu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setLang(b.dataset.l);closeMenu(true);});
-lmenu.addEventListener('keydown',e=>{
- const i=items.indexOf(document.activeElement);
- if(e.key==='Escape'){e.preventDefault();closeMenu(true);}
- else if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
- else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
- else if(e.key==='Home'){e.preventDefault();items[0].focus();}
- else if(e.key==='End'){e.preventDefault();items[items.length-1].focus();}
-});
-document.addEventListener('click',e=>{if(!lmenu.hidden&&!e.target.closest('.lang'))closeMenu(false);});
-const TARGET=Date.UTC(2026,11,25,0,0,0);
-const cd=document.getElementById('cd');
-function pad(n){return String(n).padStart(2,'0');}
-function renderCd(){
- const d=I18N[curLang]||I18N.en;
- const rem=Math.max(0,Math.floor((TARGET-Date.now())/1000));
- const days=Math.floor(rem/86400);
- const hrs=Math.floor((rem%86400)/3600);
- const mins=Math.floor((rem%3600)/60);
- const secs=rem%60;
- cd.innerHTML=
-  '<span class="u"><b>'+days+'</b><i>'+d.d+'</i></span>'+
-  '<span class="u"><b>'+pad(hrs)+'</b><i>'+d.h+'</i></span>'+
-  '<span class="u"><b>'+pad(mins)+'</b><i>'+d.m+'</i></span>'+
-  '<span class="u"><b>'+pad(secs)+'</b><i>'+d.s+'</i></span>';
-}
-let saved='en';
-try{saved=localStorage.getItem('foliosis_lang')||'en';}catch(e){}
-setLang(saved);
-renderCd();
-timer=setInterval(renderCd,1000);
-const brandSvg=document.querySelector('.brand svg'),flw=document.getElementById('flw');
-if(brandSvg&&flw){
- brandSvg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();flw.classList.toggle('alt');});
- brandSvg.parentElement.addEventListener('click',e=>{if(e.target.closest('svg'))e.preventDefault();});
-}
+function toggle(open){menu.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false')}
+btn.addEventListener('click',function(e){e.stopPropagation();toggle(menu.hidden)});
+menu.addEventListener('click',function(e){var b=e.target.closest('button[data-l]');if(!b)return;setLang(b.getAttribute('data-l'),true);toggle(false);btn.focus()});
+document.addEventListener('click',function(){toggle(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){toggle(false);btn.focus()}});
+var CU={en:['d','h','m','s'],it:['g','h','m','s'],zh:['天','时','分','秒'],ja:['日','時','分','秒'],eo:['t','h','m','s'],ay:['d','h','m','s']},CO={en:'Open now',it:'Aperto',zh:'已开放',ja:'オープン中',eo:'Malfermita',ay:'Open'},cd=document.getElementById('cd'),T0=new Date(2026,11,25,0,0,0).getTime();
+function p2(n){return n<10?'0'+n:''+n}
+function tick(){var ms=T0-Date.now();if(ms<=0){cd.textContent=CO[curL]||CO.en;return}var s=Math.floor(ms/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],U=CU[curL]||CU.en,o='';for(var i=0;i<4;i++)o+='<span class="u"><b>'+p2(v[i])+'</b><i>'+U[i]+'</i></span>';cd.innerHTML=o}
+setInterval(tick,1000);
+var start='en';
+try{start=localStorage.getItem('foliosis-lang')||''}catch(e){}
+if(!I18N[start]){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();start=nl.indexOf('it')===0?'it':nl.indexOf('zh')===0?'zh':nl.indexOf('ja')===0?'ja':nl.indexOf('eo')===0?'eo':'en'}
+setLang(start,false);
+var lg=document.querySelector('.brand svg'),fl=document.getElementById('flw');
+if(lg&&fl)lg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();fl.classList.toggle('alt')});
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById('ttl');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var A='FOLIOSIS',B='THE INKLINGS',G='#%/<>=+*_|',cur=A;
+function go(to,done){var n=6+Math.floor(Math.random()*9),i=0,from=cur;
+ (function step(){
+  if(i>=n){el.textContent=to;el.style.opacity=1;cur=to;if(done)done();return}
+  var out='';
+  for(var j=0;j<to.length;j++){var r=Math.random();out+=r<i/n?to.charAt(j):(r<.75?G.charAt(Math.floor(Math.random()*G.length)):(from.charAt(j)||' '))}
+  el.textContent=out;el.style.opacity=i%2?'.55':'1';i++;setTimeout(step,45+Math.random()*50)})()}
+function loop(){setTimeout(function(){go(B,function(){setTimeout(function(){go(A,loop)},1200+Math.random()*2300)})},4500+Math.random()*7500)}
+loop();
 })();
 </script>
 </body>
